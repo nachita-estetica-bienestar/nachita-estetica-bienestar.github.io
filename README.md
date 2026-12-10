@@ -1,2 +1,5 @@
-# nachita-estetica-bienestar.github.io
-Casa-Lumi 2D, diseño mágico violeta con Lumi y Lulú.
+# Nachita Estética & Bienestar
+
+Página web oficial de Nachita Estética & Bienestar.
+
+Antofagasta, Chile.

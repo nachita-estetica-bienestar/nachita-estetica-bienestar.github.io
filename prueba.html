@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100916">
+<title>Nachita Estética ATF</title>
+<style>
+:root{
+--fondo:#100916;
+--panel:#201229;
+--morado:#c49aff;
+--neon:#a855f7;
+--rosa:#ffb8df;
+--rosa-neon:#ff45c8;
+--texto:#fff4ff;
+}
+*{box-sizing:border-box;}
+html{
+scroll-behavior:smooth;
+scroll-padding-top:100px;
+}
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#351747,var(--fondo) 55%);
+color:var(--texto);
+font-family:Arial,sans-serif;
+}
+[hidden]{display:none!important;}
+button,a{-webkit-tap-highlight-color:transparent;}
+nav{
+position:sticky;
+top:0;
+z-index:100;
+background:#100916f5;
+border-bottom:1px solid var(--neon);
+box-shadow:0 0 15px #a855f766;
+padding:15px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+}
+nav a{
+color:var(--rosa);
+text-decoration:none;
+font-size:13px;
+}
+nav a:hover{
+color:white;
+text-shadow:0 0 10px var(--rosa-neon);
+}
+.portada{
+min-height:420px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+padding:40px 20px;
+text-align:center;
+}
+.portada img{
+width:min(320px,85vw);
+height:auto;
+filter:drop-shadow(0 0 18px #a855f799);
+}
+.portada h1{
+font-size:clamp(32px,7vw,56px);
+color:var(--morado);
+margin:10px 0;
+text-shadow:0 0 15px var(--neon);
+}
+.portada p{
+color:var(--rosa);
+font-size:16px;
+line-height:1.6;
+}
+.boton{
+display:inline-block;
+padding:13px 24px;
+border:1px solid var(--morado);
+border-radius:30px;
+background:#351747;
+color:white;
+text-decoration:none;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 12px #a855f755;
+transition:all .2s ease;
+}
+.boton.rosa{
+border-color:var(--rosa);
+box-shadow:0 0 12px var(--rosa-neon);
+}
+.boton:hover{
+background:#45205c;
+box-shadow:0 0 20px var(--neon);
+}
+section{
+max-width:1100px;
+margin:auto;
+padding:30px 18px;
+}
+h2{
+text-align:center;
+font-family:Georgia,serif;
+font-style:italic;
+color:var(--rosa);
+font-size:30px;
+text-shadow:0 0 10px var(--rosa-neon);
+}
+.panel{
+background:var(--panel);
+border:1px solid var(--morado);
+border-radius:20px;
+padding:22px;
+text-align:center;
+}
+label{
+display:block;
+margin:15px 0 6px;
+color:var(--rosa);
+text-align:left;
+}
+select,input,textarea{
+width:100%;
+padding:12px;
+border:1px solid var(--morado);
+border-radius:10px;
+background:#130c1b;
+color:white;
+font-size:16px;
+color-scheme:dark;
+}
+  input:focus,select:focus,textarea:focus{
+outline:2px solid var(--rosa-neon);
+box-shadow:0 0 10px var(--neon);
+}
+textarea{
+min-height:100px;
+resize:vertical;
+}
+form{
+max-width:500px;
+margin:auto;
+}
+footer{
+text-align:center;
+padding:30px 20px 90px;
+border-top:1px solid var(--neon);
+background:#0c0710;
+box-shadow:0 -5px 20px #a855f744;
+}
+.whatsapp{
+position:fixed;
+bottom:18px;
+right:18px;
+z-index:90;
+border-radius:50px;
+background:#261132;
+color:white;
+border:2px solid var(--rosa);
+padding:13px 18px;
+text-decoration:none;
+box-shadow:0 0 15px var(--rosa-neon);
+}
+.firma-yb{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:25px;
+margin:20px auto;
+max-width:320px;
+border:1px solid var(--neon);
+border-radius:25px;
+background:#191020;
+box-shadow:0 0 20px #a855f744;
+color:var(--morado);
+text-align:center;
+}
+.firma-yb .lumi{
+width:120px;
+height:auto;
+filter:drop-shadow(0 0 10px var(--neon));
+}
+.firma-yb .logo-creador{
+width:100px;
+height:auto;
+filter:drop-shadow(0 0 8px var(--rosa-neon));
+}
+.firma-yb strong{
+font-family:Georgia,serif;
+font-size:22px;
+color:var(--morado);
+text-shadow:0 0 10px var(--neon);
+}
+.firma-yb small{
+color:var(--rosa);
+font-size:12px;
+}
+@media(max-width:600px){
+nav{gap:12px;}
+.portada{padding:30px 15px;}
+.firma-yb{width:90%;}
+.panel{padding:18px;}
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#agenda">Agenda</a>
+<a href="#sobre-mi">Sobre mí</a>
+<a href="#contacto">Contacto</a>
+</nav>
+<header class="portada" id="inicio">
+<img src="logo-nachita.png" alt="Nachita Estética">
+<div>
+<p>✧ Belleza ♡ Estética ♡ Bienestar ✧</p>
+<h1>Nachita</h1>
+<p>ESTÉTICA ATF</p>
+<p>Un espacio para cuidarte y consentirte.</p>
+<p>📍 Antofagasta, Chile</p>
+<a class="boton rosa" href="#agenda">♡ Agenda tu hora</a>
+</div>
+</header>
+<section id="servicios"></section>
+<section id="agenda">
+<h2>♡ Agenda tu hora ♡</h2>
+<div class="panel">
+<p>Reserva tu momento de belleza y bienestar.</p>
+<form id="formReserva">
+<label for="servicio">Selecciona tu servicio</label>
+<select id="servicio" required>
+<option value="">Elegir servicio</option>
+<option>Manicure y uñas</option>
+<option>Diseño y laminado de cejas</option>
+<option>Lifting de pestañas</option>
+<option>Maquillaje</option>
+<option>Limpieza facial</option>
+<option>Masajes</option>
+<option>Cosmetología</option>
+</select>
+<label for="nombre">Tu nombre</label>
+<input type="text" id="nombre" placeholder="Nombre" maxlength="80" required>
+<label for="fecha">Fecha preferida</label>
+<input type="date" id="fecha" required>
+<label for="hora">Hora preferida</label>
+<input type="time" id="hora" required>
+<label for="comentario">Comentario opcional</label>
+<textarea id="comentario" maxlength="300" placeholder="Cuéntanos qué servicio o diseño deseas"></textarea>
+<p>Tu solicitud estará sujeta a confirmación por Nachita Estética.</p>
+<button class="boton rosa" type="submit">♡ Solicitar reserva</button>
+</form>
+<div id="estadoReserva" role="status" hidden></div>
+</div>
+</section>
+<section id="sobre-mi">
+<h2>♡ Conoce a Nachita ♡</h2>
+<div class="panel">
+<h3>Nachita Estética ATF</h3>
+<p>Un espacio dedicado a la belleza, el cuidado personal y el bienestar.</p>
+<p>Cada servicio está pensado para ofrecerte una atención personalizada.</p>
+<p>✧ Belleza con dedicación y cariño ✧</p>
+</div>
+</section>
+<section id="contacto">
+<h2>♡ Contáctame ♡</h2>
+<div class="panel">
+<h3>Nachita Estética ATF</h3>
+<p>📍 Antofagasta, Chile</p>
+<p>Atención previa reserva.</p>
+<a class="boton rosa" href="https://wa.me/56946207719" target="_blank" rel="noopener">WhatsApp</a>
+<a class="boton" href="https://www.instagram.com/nachita_estetica_atf/" target="_blank" rel="noopener">Instagram</a>
+</div>
+</section>
+<footer>
+<div class="firma-yb">
+<strong>☾ Creador Y.B. ✦</strong>
+<small>Diseño y desarrollo digital</small>
+<small>Con la asistencia de Lumi</small>
+<small>♡ Creado con dedicación y magia ♡</small>
+</div>
+<p>© <span id="anio"></span> Nachita Estética ATF</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/56946207719" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+const numeroWhatsApp = "56946207719";
+document.getElementById("anio").textContent = new Date().getFullYear();
+const hoy = new Date();
+const fechaMinima = [
+hoy.getFullYear(),
+String(hoy.getMonth()+1).padStart(2,"0"),
+String(hoy.getDate()).padStart(2,"0")
+].join("-");
+document.getElementById("fecha").min = fechaMinima;
+const logoCreador = document.createElement("img");
+logoCreador.src = "logo-creador-yb.png";
+logoCreador.alt = "Creador Y.B.";
+logoCreador.className = "logo-creador";
+document.querySelector(".firma-yb").prepend(logoCreador);
+document.getElementById("formReserva").addEventListener("submit", function(e){
+e.preventDefault();
+const nombre = document.getElementById("nombre").value;
+const servicio = document.getElementById("servicio").value;
+const fecha = document.getElementById("fecha").value;
+const hora = document.getElementById("hora").value;
+const comentario = document.getElementById("comentario").value;
+const mensaje = [
+"Hola Nachita! Quisiera solicitar una hora.",
+"Nombre: " + nombre,
+"Servicio: " + servicio,
+"Fecha: " + fecha,
+"Hora: " + hora,
+"Comentario: " + (comentario || "Sin comentarios")
+].join("\n");
+const enlace = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(mensaje);
+window.open(enlace, "_blank", "noopener");
+const estado = document.getElementById("estadoReserva");
+estado.hidden = false;
+estado.textContent = "Envía tu solicitud por WhatsApp para confirmar.";
+});
+</script>
+<script src="servicios.js"></script>
+</body>
+</html>

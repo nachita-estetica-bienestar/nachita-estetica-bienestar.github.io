@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100916">
+<title>Nachita Estética ATF</title>
+
+<style>
+:root{
+ --fondo:#100916;
+ --panel:#201229;
+ --morado:#c49aff;
+ --neon:#a855f7;
+ --rosa:#ffb8df;
+ --rosa-neon:#ff45c8;
+ --texto:#fff4ff;
+}
+
+*{
+ box-sizing:border-box;
+}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ margin:0;
+ background:radial-gradient(
+ ellipse at top,#351747,var(--fondo) 55%);
+ color:var(--texto);
+ font-family:Arial,sans-serif;
+}
+
+[hidden]{
+ display:none!important;
+}
+
+button,a{
+ -webkit-tap-highlight-color:transparent;
+}
+nav{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:#100916f5;
+ border-bottom:1px solid var(--neon);
+ box-shadow:0 0 15px #a855f766;
+ padding:15px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+
+nav a{
+ color:var(--rosa);
+ text-decoration:none;
+ font-size:13px;
+}
+
+nav a:hover{
+ color:white;
+ text-shadow:0 0 10px var(--rosa-neon);
+}
+
+.portada{
+ min-height:420px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:25px;
+ padding:40px 20px;
+ text-align:center;
+ background:
+ linear-gradient(90deg,#100916e8,#10091699),
+ url('imagenes/portada.jpg') center/cover;
+ border-bottom:2px solid var(--neon);
+ box-shadow:0 8px 25px #a855f744;
+}
+
+.logo{
+ width:230px;
+ height:230px;
+ border-radius:50%;
+ object-fit:cover;
+ border:3px solid var(--rosa);
+ box-shadow:0 0 15px var(--rosa-neon),
+ 0 0 35px var(--neon);
+}
+
+h1{
+ font-family:Georgia,serif;
+ font-style:italic;
+ font-size:clamp(42px,8vw,75px);
+ color:var(--morado);
+ margin:12px 0;
+ text-shadow:0 0 12px var(--neon);
+}
+
+h2{
+ text-align:center;
+ font-family:Georgia,serif;
+ font-style:italic;
+ color:var(--rosa);
+ font-size:30px;
+ text-shadow:0 0 10px var(--rosa-neon);
+}
+
+.subtitulo{
+ letter-spacing:5px;
+ color:var(--rosa);
+}
+.boton{
+ display:inline-block;
+ padding:13px 22px;
+ margin:8px 4px;
+ border:2px solid var(--morado);
+ border-radius:30px;
+ background:#21112f;
+ color:white;
+ text-decoration:none;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 0 12px var(--neon);
+}
+
+.boton.rosa{
+ border-color:var(--rosa);
+ box-shadow:0 0 12px var(--rosa-neon);
+}
+
+.boton:hover{
+ background:#45205c;
+ box-shadow:0 0 20px var(--neon);
+}
+
+section{
+ max-width:1100px;
+ margin:auto;
+ padding:30px 18px;
+}
+
+.rejilla{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+
+.tarjeta{
+ background:linear-gradient(
+ 145deg,#281534,#140b1c);
+ color:white;
+ border:1px solid var(--rosa-neon);
+ border-radius:20px;
+ padding:22px 10px;
+ min-height:150px;
+ box-shadow:0 0 12px #ff45c844;
+ text-align:center;
+ cursor:pointer;
+ font-size:16px;
+ transition:transform .2s;
+}
+
+.tarjeta:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 20px #ff45c888;
+}
+
+.icono{
+ display:block;
+ font-size:38px;
+ margin-bottom:12px;
+}
+
+.tarjeta small{
+ display:block;
+ margin-top:10px;
+ color:var(--rosa);
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--morado);
+ border-radius:20px;
+ padding:22px;
+ text-align:center;
+}
+.galeria{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+.galeria img{
+ width:100%;
+ border-radius:15px;
+ aspect-ratio:1;
+ object-fit:cover;
+ border:1px solid var(--morado);
+ box-shadow:0 0 10px #a855f744;
+}
+
+dialog{
+ width:92%;
+ max-width:480px;
+ max-height:85vh;
+ overflow:auto;
+ border:2px solid var(--rosa-neon);
+ border-radius:22px;
+ background:var(--panel);
+ color:white;
+ padding:24px;
+ box-shadow:0 0 30px var(--neon);
+}
+
+dialog::backdrop{
+ background:#000c;
+}
+
+.cerrar{
+ float:right;
+ background:none;
+ color:var(--rosa);
+ border:0;
+ font-size:25px;
+ cursor:pointer;
+}
+
+label{
+ display:block;
+ margin:15px 0 6px;
+ color:var(--rosa);
+ text-align:left;
+}
+
+select,input,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--morado);
+ border-radius:10px;
+ background:#130c1b;
+ color:white;
+ font-size:16px;
+ color-scheme:dark;
+}
+
+input:focus,select:focus,textarea:focus{
+ outline:2px solid var(--rosa-neon);
+ box-shadow:0 0 10px var(--neon);
+}
+
+textarea{
+ min-height:100px;
+ resize:vertical;
+}
+
+form{
+ max-width:500px;
+ margin:auto;
+}
+footer{
+ text-align:center;
+ padding:30px 20px 90px;
+ border-top:1px solid var(--neon);
+ background:#0c0710;
+ box-shadow:0 -5px 20px #a855f744;
+}
+
+.lumi{
+ width:120px;
+ max-width:100%;
+ filter:drop-shadow(0 0 12px #a855f7);
+}
+
+.creador{
+ color:var(--morado);
+ font-family:Georgia,serif;
+ text-shadow:0 0 8px var(--neon);
+}
+
+.logo-creador{
+ width:100px;
+ max-width:100%;
+ margin:10px auto;
+}
+
+.whatsapp{
+ position:fixed;
+ bottom:18px;
+ right:18px;
+ z-index:90;
+ border-radius:50px;
+ background:#261132;
+ color:white;
+ border:2px solid var(--rosa);
+ padding:13px 18px;
+ text-decoration:none;
+ box-shadow:0 0 15px var(--rosa-neon);
+}
+
+.whatsapp:hover{
+ background:#45205c;
+}
+
+@media(max-width:600px){
+
+ .rejilla{
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ .galeria{
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ .logo{
+  width:190px;
+  height:190px;
+ }
+
+ nav{
+  gap:12px;
+ }
+
+ .portada{
+  padding:30px 15px;
+ }
+
+ .tarjeta{
+  min-height:140px;
+ }
+
+}
+
+</style>
+</head>
+
+<body>
+<nav>
+ <a href="#inicio">⌂ Inicio</a>
+ <a href="#servicios">✧ Servicios</a>
+ <a href="#agenda">▦ Agenda</a>
+ <a href="#galeria">♡ Galería</a>
+ <a href="#promociones">☆ Promociones</a>
+ <a href="#sobre-mi">Sobre mí</a>
+ <a href="#contacto">Contacto</a>
+</nav>
+
+<header class="portada" id="inicio">
+
+ <img class="logo"
+ src="imagenes/logo-nachita.png"
+ alt="Logo Nachita Estética"
+ onerror="this.hidden=true">
+
+ <div>
+
+  <p>✧ Belleza ♡ Estética ♡ Bienestar ✧</p>
+
+  <h1>Nachita</h1>
+
+  <p class="subtitulo">ESTÉTICA ATF</p>
+
+  <p>
+   Un espacio para cuidarte y consentirte.
+  </p>
+
+  <p>
+   Uñas · Maquillaje · Masajes · Cosmetología
+  </p>
+
+  <p>📍 Antofagasta, Chile</p>
+
+  <a class="boton" href="#agenda">
+   ♡ Agenda tu hora
+  </a>
+
+  <a class="boton rosa" href="#servicios">
+   ✧ Ver servicios
+  </a>
+
+ </div>
+
+</header>
+<section id="promociones">
+
+ <h2>✧ Promociones especiales ✧</h2>
+
+ <div class="panel">
+
+  <p>♡ Belleza a precios especiales ♡</p>
+
+  <div class="rejilla"
+   id="listaPromociones">
+  </div>
+
+  <p id="sinPromociones">
+   Próximamente nuevas promociones.
+  </p>
+
+  <a class="boton rosa" href="#contacto">
+   Consultar promociones
+  </a>
+
+ </div>
+
+</section>
+
+<section id="novedades">
+
+ <h2>✧ Novedades ✧</h2>
+
+ <div class="panel">
+
+  <div class="rejilla"
+   id="listaNovedades">
+  </div>
+
+  <p id="sinNovedades">
+   Descubre próximamente nuevos servicios,
+   diseños y tendencias.
+  </p>
+
+ </div>
+
+</section>
+
+<section id="galeria">
+
+ <h2>♡ Galería de trabajos ♡</h2>
+
+ <div class="panel">
+
+  <p>Pequeños detalles, grandes resultados.</p>
+
+  <div class="galeria"
+   id="listaGaleria">
+  </div>
+
+  <p id="sinGaleria">
+   Próximamente fotografías de nuestros trabajos.
+  </p>
+
+  <a class="boton rosa"
+   href="https://www.instagram.com/nachita_estetica_atf/"
+   target="_blank" rel="noopener">
+   ♡ Ver Instagram
+  </a>
+
+ </div>
+
+</section>
+<section id="agenda">
+
+ <h2>♡ Agenda tu hora ♡</h2>
+
+ <div class="panel">
+
+  <p>Reserva tu momento de belleza y bienestar.</p>
+
+  <form id="formReserva">
+
+   <label for="servicio">
+    Selecciona tu servicio
+   </label>
+
+   <select id="servicio" required>
+    <option value="">Elegir servicio</option>
+    <option>Manicure y uñas</option>
+    <option>Diseño y laminado de cejas</option>
+    <option>Lifting de pestañas</option>
+    <option>Maquillaje</option>
+    <option>Masajes</option>
+    <option>Cosmetología</option>
+   </select>
+
+   <label for="nombre">Tu nombre</label>
+
+   <input type="text"
+    id="nombre"
+    placeholder="Nombre"
+    maxlength="80"
+    required>
+
+   <label for="fecha">Fecha preferida</label>
+
+   <input type="date"
+    id="fecha"
+    required>
+
+   <label for="hora">Hora preferida</label>
+
+   <input type="time"
+    id="hora"
+    required>
+
+   <label for="comentario">
+    Comentario opcional
+   </label>
+
+   <textarea
+    id="comentario"
+    maxlength="300"
+    placeholder="Cuéntanos qué servicio o diseño deseas">
+   </textarea>
+
+   <p>
+    Tu solicitud estará sujeta a confirmación
+    por Nachita Estética.
+   </p>
+
+   <button class="boton rosa" type="submit">
+    ♡ Solicitar reserva
+   </button>
+
+  </form>
+
+  <div id="estadoReserva"
+   role="status"
+   hidden>
+  </div>
+
+ </div>
+
+</section>
+<section id="sobre-mi">
+
+ <h2>♡ Conoce a Nachita ♡</h2>
+
+ <div class="panel">
+
+  <img class="logo"
+   src="imagenes/nachita-perfil.jpg"
+   alt="Nachita Estética"
+   loading="lazy"
+   onerror="this.hidden=true">
+
+  <h3>Nachita Estética ATF</h3>
+
+  <p>
+   Un espacio dedicado a la belleza,
+   el cuidado personal y el bienestar.
+  </p>
+
+  <p>
+   Cada servicio está pensado para ofrecerte
+   una atención personalizada.
+  </p>
+
+  <p>✧ Belleza con dedicación y cariño ✧</p>
+
+  <a class="boton rosa" href="#agenda">
+   Agenda conmigo
+  </a>
+
+ </div>
+
+</section>
+
+<section id="contacto">
+
+ <h2>♡ Contáctame ♡</h2>
+
+ <div class="panel">
+
+  <h3>Nachita Estética ATF</h3>
+
+  <p>📍 Antofagasta, Chile</p>
+
+  <p>Atención previa reserva.</p>
+
+  <button class="boton rosa"
+   onclick="abrirWhatsApp()">
+   ♡ WhatsApp
+  </button>
+
+  <a class="boton"
+   href="https://www.instagram.com/nachita_estetica_atf/"
+   target="_blank" rel="noopener">
+   ✧ Instagram
+  </a>
+
+  <a class="boton" href="#agenda">
+   Reservar una hora
+  </a>
+
+ </div>
+
+</section>
+<footer>
+
+ <img class="lumi"
+  src="imagenes/mini-lumi.png"
+  alt="Mini Lumi"
+  loading="lazy"
+  onerror="this.hidden=true">
+
+ <h3 class="creador">
+  ✧ Diseñado con magia ✧
+ </h3>
+
+ <img class="logo-creador"
+  src="imagenes/logo-creador-yb.png"
+  alt="Creador Y.B"
+  loading="lazy"
+  onerror="this.hidden=true">
+
+ <h3 class="creador">
+  ☾ Creador Y.B ✦
+ </h3>
+
+ <p>
+  ♡ Nachita Estética ATF ♡
+ </p>
+
+ <small>
+  © <span id="anio"></span>
+  Todos los derechos reservados.
+ </small>
+
+</footer>
+
+<button class="whatsapp"
+ onclick="abrirWhatsApp()"
+ aria-label="Contactar por WhatsApp">
+
+ ♡ WhatsApp
+
+</button>
+<dialog id="detalleServicio">
+
+ <button class="cerrar"
+  type="button"
+  onclick="cerrarServicio()"
+  aria-label="Cerrar ventana">
+  ×
+ </button>
+
+ <h2 id="tituloServicio"></h2>
+
+ <div class="galeria"
+  id="fotosServicio">
+ </div>
+
+ <div id="contenidoServicio">
+
+  <p>
+   Descubre nuestros servicios,
+   diseños y tratamientos.
+  </p>
+
+ </div>
+
+ <div id="listaPrecios"></div>
+
+ <p id="sinServicios">
+  Próximamente más información
+  sobre nuestros servicios y precios.
+ </p>
+
+ <div style="text-align:center">
+
+  <button class="boton rosa"
+   type="button"
+   onclick="reservarServicio()">
+   ♡ Agenda tu hora
+  </button>
+
+  <button class="boton"
+   type="button"
+   onclick="consultarServicio()">
+   Consultar por WhatsApp
+  </button>
+
+  <button class="boton"
+   type="button"
+   onclick="cerrarServicio()">
+   Volver a servicios
+  </button>
+
+ </div>
+
+</dialog>
+
+<script>
+let servicioActual = "";
+
+const ventanaServicio =
+ document.getElementById("detalleServicio");
+
+function abrirServicio(nombre){
+
+ servicioActual = nombre;
+
+ document.getElementById("tituloServicio")
+ .textContent = nombre;
+
+ document.getElementById("fotosServicio")
+ .replaceChildren();
+
+ document.getElementById("listaPrecios")
+ .replaceChildren();
+
+ document.getElementById("sinServicios")
+ .hidden = false;
+
+ ventanaServicio.showModal();
+
+}
+
+function cerrarServicio(){
+
+ ventanaServicio.close();
+
+}
+
+function reservarServicio(){
+
+ document.getElementById("servicio")
+ .value = servicioActual;
+
+ cerrarServicio();
+
+ document.getElementById("agenda")
+ .scrollIntoView({
+  behavior:"smooth"
+ });
+
+}
+
+ventanaServicio.addEventListener(
+ "click",function(e){
+
+  if(e.target === ventanaServicio){
+   cerrarServicio();
+  }
+
+ }
+);
+
+const hoy = new Date();
+
+const fechaLocal =
+ hoy.getFullYear()+"-"+
+ String(hoy.getMonth()+1).padStart(2,"0")+"-"+
+ String(hoy.getDate()).padStart(2,"0");
+
+document.getElementById("fecha")
+.min = fechaLocal;
+
+document.getElementById("anio")
+.textContent = hoy.getFullYear();
+const numeroWhatsApp = "56946207719";
+
+function abrirWhatsApp(mensaje){
+
+ if(!numeroWhatsApp){
+
+  alert("El contacto por WhatsApp estará disponible próximamente.");
+
+  return;
+
+ }
+
+ const texto = mensaje ||
+ "Hola Nachita! Quisiera consultar por tus servicios.";
+
+ const enlace =
+ "https://wa.me/"+numeroWhatsApp+
+ "?text="+encodeURIComponent(texto);
+
+ window.open(enlace,"_blank","noopener");
+
+}
+
+function consultarServicio(){
+
+ abrirWhatsApp(
+ "Hola Nachita! Quisiera consultar por "+
+ servicioActual+"."
+ );
+
+}
+
+document.getElementById("formReserva")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const servicio =
+ document.getElementById("servicio").value;
+
+ const nombre =
+ document.getElementById("nombre").value.trim();
+
+ const fecha =
+ document.getElementById("fecha").value;
+
+ const hora =
+ document.getElementById("hora").value;
+
+ const comentario =
+ document.getElementById("comentario").value.trim();
+
+ const mensaje =
+ "Hola Nachita! Quisiera solicitar una hora.\n"+
+ "Nombre: "+nombre+"\n"+
+ "Servicio: "+servicio+"\n"+
+ "Fecha: "+fecha+"\n"+
+ "Hora: "+hora+"\n"+
+ "Comentario: "+comentario;
+
+ abrirWhatsApp(mensaje);
+
+});
+</script>
+
+</body>
+</html>
+<!-- PARTE 16: IDENTIDAD VISUAL -->
+
+<script>
+(function(){
+
+"use strict";
+
+const estilo = document.createElement("style");
+
+estilo.textContent = `
+.portada{
+ background:
+ linear-gradient(
+  90deg,
+  rgba(16,9,22,.80),
+  rgba(16,9,22,.35)
+ ),
+ url("imagenes/salon-nachita.jpg")
+ center/cover;
+}
+
+.portada .logo{
+ width:230px;
+ height:230px;
+ object-fit:contain;
+ border-radius:50%;
+ border:2px solid #ffb8df;
+ box-shadow:
+  0 0 15px #ff45c8,
+  0 0 35px #a855f7;
+}
+
+.firma-yb{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ padding:25px;
+ margin:20px auto;
+ max-width:320px;
+ border:1px solid #a855f7;
+ border-radius:25px;
+ background:#191020;
+ box-shadow:0 0 20px #a855f744;
+ color:#c49aff;
+ text-align:center;
+}
+
+.firma-yb .lumi{
+ width:120px;
+ height:auto;
+ filter:drop-shadow(0 0 10px #a855f7);
+}
+
+.firma-yb .logo-creador{
+ width:100px;
+ height:auto;
+ filter:drop-shadow(0 0 8px #ff45c8);
+}
+
+.firma-yb strong{
+ font-family:Georgia,serif;
+ font-size:22px;
+ color:#c49aff;
+ text-shadow:0 0 10px #a855f7;
+}
+
+.firma-yb small{
+ color:#ffb8df;
+ font-size:12px;
+}
+
+@media(max-width:600px){
+
+ .portada .logo{
+  width:190px;
+  height:190px;
+ }
+
+ .firma-yb{
+  width:90%;
+ }
+
+}
+`;
+
+document.head.appendChild(estilo);
+
+const portada =
+ document.querySelector(".portada");
+
+if(portada){
+
+ const logo = portada.querySelector(".logo");
+
+ if(logo){
+
+  logo.onload = function(){
+   logo.hidden = false;
+  };
+
+  logo.src = "logo-nachita.png";
+
+  logo.alt = "Nachita Estética ATF";
+
+ }
+
+}
+
+const pie = document.querySelector("footer");
+
+if(pie){
+
+ const firma = document.createElement("div");
+
+ firma.className = "firma-yb";
+
+ firma.innerHTML = `
+
+ <img class="lumi"
+  src="imagenes/mini-lumi.png"
+  alt="Mini Lumi"
+  onerror="this.hidden=true">
+
+ <img class="logo-creador"
+  src="imagenes/logo-creador-yb.png"
+  alt="Creador Y.B."
+  onerror="this.hidden=true">
+
+ <strong>☾ Creador Y.B. ✦</strong>
+
+ <small>Diseño y desarrollo digital</small>
+
+ <small>Con la asistencia de Lumi</small>
+
+ <small>♡ Creado con dedicación y magia ♡</small>
+
+ `;
+
+ pie.appendChild(firma);
+
+ const derechos = document.createElement("p");
+
+ derechos.textContent =
+ "© "+new Date().getFullYear()+
+ " Nachita Estética ATF";
+
+ pie.appendChild(derechos);
+
+}
+
+})();
+</script>
+<script src="instagram.js"></script>
+<script src="servicios.js"></script>
+</body>
+</html>

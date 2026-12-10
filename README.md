@@ -1,5 +1,2 @@
-# Nachita Estética & Bienestar
-
-Página web oficial de Nachita Estética & Bienestar.
-
-Antofagasta, Chile.
+# Nachita-Estetica
+Nachita Estética ATF | Belleza, servicios y reservas. Creador Y.B.

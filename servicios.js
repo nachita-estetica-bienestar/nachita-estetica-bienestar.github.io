@@ -9,7 +9,7 @@
       ["Lifting de pestañas", "lifting.webp", destacados + "18071318510773596/"],
       ["Maquillaje", "maquillaje.webp", destacados + "18149662750527639/"],
       ["Limpieza facial", "limpieza-facial.webp", destacados + "18140190235608977/"],
-      ["Masajes", "masajes.webp", destacados + "18039070408596363/"],
+      ["Masajes", "masajes.webp", "https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDM5MDc0ODI1ODk2MzYz?story_media_id=4047303953337603756_30495376838&jplx=MTd1YmJscGswOTdydA=="],
 ["Mis certificados", "certificados.webp", destacados + "17954773068229046/"],
 ["Promociones especiales", "promociones.webp", destacados + "18112328174338155/"]
     ];

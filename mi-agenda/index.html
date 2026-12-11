@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160b20">
+
+<title>Mi Agenda | Nachita</title>
+
+<link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+
+<main class="contenedor">
+
+<header class="portada">
+
+<img src="mi-agenda.png"
+     alt="Mi Agenda Nachita"
+     class="logo">
+
+<h1>♡ Mi Agenda ♡</h1>
+
+<p>Nachita Estética &amp; Bien estar</p>
+
+</header>
+
+<section class="panel">
+
+<h2>📅 Mi calendario</h2>
+
+<p>Organiza tus horarios de atención.</p>
+
+<div class="mes">
+
+<button id="mesAnterior" type="button">❮</button>
+
+<h3 id="nombreMes"></h3>
+
+<button id="mesSiguiente" type="button">❯</button>
+
+</div>
+
+<div class="semana">
+<span>Lun</span>
+<span>Mar</span>
+<span>Mié</span>
+<span>Jue</span>
+<span>Vie</span>
+<span>Sáb</span>
+<span>Dom</span>
+</div>
+
+<div id="calendario"></div>
+
+<div class="leyenda">
+<span>🟢 Disponible</span>
+<span>🟣 Ocupado</span>
+<span>⚫ Cerrado</span>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>♡ Administrar disponibilidad</h2>
+
+<label for="fecha">Seleccionar fecha</label>
+
+<input type="date" id="fecha">
+
+<h3 id="fechaSeleccionada"></h3>
+
+<label class="interruptor">
+
+<input type="checkbox" id="atender">
+
+Atender este día
+
+</label>
+
+<div id="editorHorarios">
+
+<h3>Horarios de atención</h3>
+
+<div id="listaHorarios"></div>
+
+<button type="button"
+        id="agregarHorario"
+        class="boton-secundario">
+
+＋ Agregar horario
+
+</button>
+
+</div>
+
+<button type="button"
+        id="guardar"
+        class="boton-principal">
+
+♡ Guardar disponibilidad
+
+</button>
+
+<p id="mensaje" role="status"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>👁 Vista para las clientas</h2>
+
+<p id="fechaPublica"></p>
+
+<div id="vistaClientas"></div>
+
+</section>
+
+<section class="panel">
+
+<h2>🌸 Mis días de atención</h2>
+
+<p>Horarios habituales:</p>
+
+<ul class="dias">
+
+<li>Lunes: 10:00 y 16:00</li>
+<li>Martes: 10:00 y 16:00</li>
+<li>Miércoles: 10:00 y 16:00</li>
+<li>Jueves: 10:00 y 16:00</li>
+<li>Viernes: Cerrado</li>
+<li>Sábado: Cerrado</li>
+<li>Domingo: 10:00 y 16:00</li>
+
+</ul>
+
+<p>Puedes modificar cada fecha según tus estudios, trabajo y disponibilidad.</p>
+
+</section>
+
+<footer>
+
+<p>♡ Nachita Estética &amp; Bien estar ♡</p>
+
+<small>Diseñado con magia · Creador Y.B</small>
+
+</footer>
+
+</main>
+
+<script src="agenda.js"></script>
+
+</body>
+</html>

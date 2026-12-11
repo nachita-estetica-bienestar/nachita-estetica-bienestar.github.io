@@ -11,6 +11,9 @@
       ["Limpieza facial", "limpieza-facial.webp", destacados + "18140190235608977/", "masajes.webp", destacados + "180390740821896363/"],
 ["Masajes", "masajes.webp", destacados + "18039074825896363/"],
 ["Promociones especiales", "promociones.webp", destacados + "18112328174338155/"]
+      {
+  nombre: "🎓 Certificados",  id: "17954773068229046"
+    }
     ];
     let seccion = document.getElementById("servicios");
     if (!seccion) {

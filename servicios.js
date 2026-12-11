@@ -4,17 +4,15 @@
     const instagram = "https://www.instagram.com/";
     const destacados = instagram + "stories/highlights/";
     const servicios = [
-      ["Manicure y uñas", "manicure.webp", destacados + "18038232719831229/"],
-      ["Diseño de cejas", "cejas.webp", destacados + "18169713142483174/"],
-      ["Lifting de pestañas", "lifting.webp", destacados + "18071318510773596/"],
-      ["Maquillaje", "maquillaje.webp", destacados + "18149662750527639/"],
-      ["Limpieza facial", "limpieza-facial.webp", destacados + "18140190235608977/", "masajes.webp", destacados + "180390740821896363/"],
-["Masajes", "masajes.webp", destacados + "18039074825896363/"],
-["Promociones especiales", "promociones.webp", destacados + "18112328174338155/"]
-      {
-  nombre: "🎓 Certificados",  id: "17954773068229046"
-    }
-    ];
+  ["Manicure y uñas", "manicure.webp", destacados + "18038232719831229/"],
+  ["Diseño de cejas", "cejas.webp", destacados + "18169713142483174/"],
+  ["Lifting de pestañas", "lifting.webp", destacados + "18071318510773596/"],
+  ["Maquillaje", "maquillaje.webp", destacados + "18149662750527639/"],
+  ["Limpieza facial", "limpieza-facial.webp", destacados + "18140190235608977/"],
+  ["Masajes", "masajes.webp", destacados + "18039074825896363/"],
+  ["Mis certificados", "certificados.webp", destacados + "17954773068229046/"],
+  ["Promociones especiales", "promociones.webp", destacados + "18112328174338155/"]
+];
     let seccion = document.getElementById("servicios");
     if (!seccion) {
           seccion = document.createElement("section");

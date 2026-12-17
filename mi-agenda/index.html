@@ -1,156 +1,334 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="viewport"
+ content="width=device-width, initial-scale=1">
+
 <meta name="theme-color" content="#160b20">
 
 <title>Mi Agenda | Nachita</title>
 
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="./estilo.css">
+
+<style>
+
+[hidden]{
+ display:none!important;
+}
+
+.ayuda-agenda{
+ padding:15px;
+ margin:15px 0;
+ border:1px solid #a855f7;
+ border-radius:15px;
+ background:#21112f;
+ line-height:1.7;
+ text-align:left;
+}
+
+.ayuda-agenda p{
+ margin:8px 0;
+}
+
+</style>
+
 </head>
 
 <body>
 
 <main class="contenedor">
 
+<!-- PORTADA -->
+
 <header class="portada">
 
-<img src="../mi-agenda.png"
-     alt="Mi Agenda Nachita"
-     class="logo">
+ <img src="../mi-agenda.png"
+  alt="Mi Agenda Nachita"
+  class="logo">
 
-<h1>♡ Mi Agenda ♡</h1>
+ <h1>♡ Mi Agenda ♡</h1>
 
-<p>Nachita Estética &amp; Bien estar</p>
+ <p>Nachita Estética &amp; Bien estar</p>
 
 </header>
 
-<section class="panel">
+<!-- INICIO DE SESION -->
 
-<h2>📅 Mi calendario</h2>
+<section id="panelLogin" class="panel">
 
-<p>Organiza tus horarios de atención.</p>
+ <h2>🔐 Acceso privado</h2>
 
-<div class="mes">
+ <p>Administración exclusiva de Nachita.</p>
 
-<button id="mesAnterior" type="button">❮</button>
+ <form id="formLogin">
 
-<h3 id="nombreMes"></h3>
+  <label for="correo">
+   Correo electrónico
+  </label>
 
-<button id="mesSiguiente" type="button">❯</button>
+  <input type="email"
+   id="correo"
+   placeholder="Tu correo electrónico"
+   autocomplete="username"
+   required>
 
-</div>
+  <label for="contrasena">
+   Contraseña
+  </label>
 
-<div class="semana">
-<span>Lun</span>
-<span>Mar</span>
-<span>Mié</span>
-<span>Jue</span>
-<span>Vie</span>
-<span>Sáb</span>
-<span>Dom</span>
-</div>
+  <input type="password"
+   id="contrasena"
+   placeholder="Tu contraseña"
+   autocomplete="current-password"
+   required>
 
-<div id="calendario"></div>
+  <button type="submit"
+   class="boton-principal">
 
-<div class="leyenda">
-<span>🟢 Disponible</span>
-<span>🟣 Ocupado</span>
-<span>⚫ Cerrado</span>
-</div>
+   ♡ Iniciar sesión
 
-</section>
+  </button>
 
-<section class="panel">
+  <button type="button"
+   id="recuperarClave"
+   class="boton-secundario">
 
-<h2>♡ Administrar disponibilidad</h2>
+   Recuperar contraseña
 
-<label for="fecha">Seleccionar fecha</label>
+  </button>
 
-<input type="date" id="fecha">
+ </form>
 
-<h3 id="fechaSeleccionada"></h3>
-
-<label class="interruptor">
-
-<input type="checkbox" id="atender">
-
-Atender este día
-
-</label>
-
-<div id="editorHorarios">
-
-<h3>Horarios de atención</h3>
-
-<div id="listaHorarios"></div>
-
-<button type="button"
-        id="agregarHorario"
-        class="boton-secundario">
-
-＋ Agregar horario
-
-</button>
-
-</div>
-
-<button type="button"
-        id="guardar"
-        class="boton-principal">
-
-♡ Guardar disponibilidad
-
-</button>
-
-<p id="mensaje" role="status"></p>
+ <p id="mensajeLogin" role="status"></p>
 
 </section>
 
-<section class="panel">
-
-<h2>👁 Vista para las clientas</h2>
-
-<p id="fechaPublica"></p>
-
-<div id="vistaClientas"></div>
-
-</section>
+<!-- CALENDARIO -->
 
 <section class="panel">
 
-<h2>🌸 Mis días de atención</h2>
+ <h2>📅 Mi calendario</h2>
 
-<p>Horarios habituales:</p>
+ <p>
+  Selecciona un día para consultar
+  sus horarios de atención.
+ </p>
 
-<ul class="dias">
+ <div class="navegacion-mes">
 
-<li>Lunes: 10:00 y 16:00</li>
-<li>Martes: 10:00 y 16:00</li>
-<li>Miércoles: 10:00 y 16:00</li>
-<li>Jueves: 10:00 y 16:00</li>
-<li>Viernes: Cerrado</li>
-<li>Sábado: Cerrado</li>
-<li>Domingo: 10:00 y 16:00</li>
+  <button id="mesAnterior"
+   type="button"
+   aria-label="Mes anterior">
 
-</ul>
+   ❮
 
-<p>Puedes modificar cada fecha según tus estudios, trabajo y disponibilidad.</p>
+  </button>
+
+  <h3 id="nombreMes"></h3>
+
+  <button id="mesSiguiente"
+   type="button"
+   aria-label="Mes siguiente">
+
+   ❯
+
+  </button>
+
+ </div>
+
+ <div class="dias-semana">
+
+  <span>Lun</span>
+  <span>Mar</span>
+  <span>Mié</span>
+  <span>Jue</span>
+  <span>Vie</span>
+  <span>Sáb</span>
+  <span>Dom</span>
+
+ </div>
+
+ <div id="calendario"
+  class="calendario">
+ </div>
+
+ <div class="leyenda">
+
+  <span>🟢 Disponible</span>
+  <span>🟣 Ocupado</span>
+  <span>⚫ Cerrado</span>
+
+ </div>
+
+ <label for="fecha">
+  Seleccionar fecha
+ </label>
+
+ <input type="date" id="fecha">
 
 </section>
+
+<!-- ADMINISTRACION PRIVADA -->
+
+<section id="panelAdmin"
+ class="panel"
+ hidden>
+
+ <h2>♡ Administrar disponibilidad</h2>
+
+ <p>Sesión privada de Nachita.</p>
+
+ <div class="ayuda-agenda">
+
+  <strong>🌸 ¿Cómo organizar mi día?</strong>
+
+  <p>
+   1. Selecciona una fecha en el calendario.
+  </p>
+
+  <p>
+   2. Marca "Atender este día" si deseas trabajar.
+  </p>
+
+  <p>
+   3. Agrega o modifica tus horarios.
+  </p>
+
+  <p>
+   4. Marca como ocupadas las horas reservadas.
+  </p>
+
+  <p>
+   5. Guarda la disponibilidad.
+  </p>
+
+  <p>
+   Para cerrar un día completo,
+   desmarca "Atender este día"
+   y guarda los cambios.
+  </p>
+
+ </div>
+
+ <h3 id="fechaSeleccionada"></h3>
+
+ <label class="interruptor">
+
+  <input type="checkbox" id="atender">
+
+  Atender este día
+
+ </label>
+
+ <div id="editorHorarios">
+
+  <h3>Horarios de atención</h3>
+
+  <div id="listaHorarios"></div>
+
+  <button type="button"
+   id="agregarHorario"
+   class="boton-secundario">
+
+   ＋ Agregar horario
+
+  </button>
+
+ </div>
+
+ <button type="button"
+  id="guardar"
+  class="boton-principal"
+  disabled>
+
+  ♡ Guardar disponibilidad
+
+ </button>
+
+ <p id="mensaje" role="status"></p>
+
+ <!-- HORARIOS HABITUALES -->
+
+ <section>
+
+  <h3>🌸 Mis horarios habituales</h3>
+
+  <ul class="dias">
+
+   <li>Lunes: 10:00 y 16:00</li>
+
+   <li>Martes: 10:00 y 16:00</li>
+
+   <li>Miércoles: 10:00 y 16:00</li>
+
+   <li>Jueves: 10:00 y 16:00</li>
+
+   <li>Viernes: Cerrado</li>
+
+   <li>Sábado: Cerrado</li>
+
+   <li>Domingo: 10:00 y 16:00</li>
+
+  </ul>
+
+  <p>
+   Puedes modificar cada fecha según
+   tus estudios, trabajo y disponibilidad.
+  </p>
+
+ </section>
+
+ <button type="button"
+  id="cerrarSesion"
+  class="boton-secundario">
+
+  Cerrar sesión
+
+ </button>
+
+</section>
+
+<!-- VISTA PUBLICA -->
+
+<section class="panel">
+
+ <h2>👁 Vista para las clientas</h2>
+
+ <h3 id="fechaPublica"></h3>
+
+ <div id="vistaClientas">
+
+  Cargando disponibilidad...
+
+ </div>
+
+ <p>
+  Las citas deben ser confirmadas
+  directamente por Nachita.
+ </p>
+
+</section>
+
+<!-- PIE DE PAGINA -->
 
 <footer>
 
-<p>♡ Nachita Estética &amp; Bien estar ♡</p>
+ <p>♡ Nachita Estética &amp; Bien estar ♡</p>
 
-<small>Diseñado con magia · Creador Y.B</small>
+ <small>
+  Diseñado con magia · Creador Y.B
+ </small>
 
 </footer>
 
 </main>
 
-<script src="agenda.js"></script>
+<!-- CONEXION CON FIREBASE -->
+
+<script type="module" src="./agenda.js"></script>
 
 </body>
 </html>

@@ -286,6 +286,24 @@ form{
  margin:auto;
 }
 
+/* IMAGEN DE MI AGENDA */
+
+.portada-agenda{
+ text-align:center;
+ margin:0 auto 20px;
+}
+
+.imagen-agenda{
+ display:block;
+ width:100%;
+ max-width:340px;
+ height:auto;
+ margin:0 auto;
+ border-radius:20px;
+ box-shadow:0 0 20px #ff45c866,
+ 0 0 30px #a855f744;
+}
+
 /* AGENDA PUBLICA */
 
 #agenda .panel{
@@ -430,6 +448,10 @@ footer{
   width:90%;
  }
 
+ .imagen-agenda{
+  max-width:280px;
+ }
+
 }
 
 </style>
@@ -520,11 +542,24 @@ footer{
 
 <section id="agenda">
 
+ <!-- IMAGEN ORIGINAL DE MI AGENDA -->
+
+ <div class="portada-agenda">
+
+  <img class="imagen-agenda"
+   src="./mi-agenda.png"
+   alt="Mi Agenda Nachita"
+   loading="lazy">
+
+ </div>
+
  <h2>♡ Agenda tu hora ♡</h2>
 
  <div class="panel">
 
-  <p>Consulta los horarios disponibles de Nachita.</p>
+  <p>
+   Consulta los horarios disponibles de Nachita.
+  </p>
 
   <p class="aviso-agenda">
    La disponibilidad se actualiza automáticamente
@@ -538,6 +573,7 @@ footer{
    </label>
 
    <select id="servicio" required>
+
     <option value="">Elegir servicio</option>
     <option>Manicure y uñas</option>
     <option>Diseño y laminado de cejas</option>
@@ -546,6 +582,7 @@ footer{
     <option>Masajes</option>
     <option>Cosmetología</option>
     <option>Limpieza facial</option>
+
    </select>
 
    <label for="nombre">Tu nombre</label>
@@ -1004,11 +1041,11 @@ document.getElementById("formReserva")
 
 <script src="servicios.js?v=2"></script>
 
-<!-- NUEVA CONEXION CON FIREBASE -->
+<!-- CONEXION DE LA AGENDA CON FIREBASE -->
 
 <script type="module"
  src="agenda-publica.js?v=1">
 </script>
 
 </body>
- </html>
+    </html>

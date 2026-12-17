@@ -1,65 +1,48 @@
-"use strict";
+import { auth, db, UID_NACHITA } from "./firebase.js";
 
-/* MI AGENDA — NACHITA
-   Creador Y.B
-*/
+import {
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-const CLAVE = "nachita.agenda.v1";
+import {
+  collection,
+  doc,
+  setDoc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
 
-let registros = {};
-
-try {
-  registros = JSON.parse(
-    localStorage.getItem(CLAVE) || "{}"
-  ) || {};
-} catch {
-  registros = {};
-}
-
-function claveFecha(fecha) {
+function fechaISO(fecha) {
   const y = fecha.getFullYear();
-  const m = String(
-    fecha.getMonth() + 1
-  ).padStart(2, "0");
-
-  const d = String(
-    fecha.getDate()
-  ).padStart(2, "0");
-
+  const m = String(fecha.getMonth() + 1).padStart(2, "0");
+  const d = String(fecha.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
 
-function convertirFecha(valor) {
-  const [y, m, d] = valor.split("-").map(Number);
-  return new Date(y, m - 1, d);
-}
+const convertirFecha = fecha => new Date(fecha + "T12:00:00");
+const hoy = fechaISO(new Date());
 
-function fechaBonita(valor) {
-  return convertirFecha(valor)
-    .toLocaleDateString("es-CL", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-}
-
-const hoy = claveFecha(new Date());
-
+let registros = {};
 let seleccion = hoy;
-let mesActual = new Date();
-let borrador = null;
+let mesActual = convertirFecha(hoy);
+let borrador;
+let autorizada = false;
+let conectado = false;
+let cambios = false;
 
-function horarioHabitual(fecha) {
+function disponibilidad(fecha) {
+  if (registros[fecha]) {
+    return JSON.parse(JSON.stringify(registros[fecha]));
+  }
 
   const dia = convertirFecha(fecha).getDay();
 
-  const abierto = dia !== 5 && dia !== 6;
-
   return {
-    abierto,
+    abierto: dia !== 5 && dia !== 6,
     horarios: [
       { hora: "10:00", ocupado: false },
       { hora: "16:00", ocupado: false }
@@ -67,32 +50,17 @@ function horarioHabitual(fecha) {
   };
 }
 
-function obtenerDia(fecha) {
-
-  return JSON.parse(JSON.stringify(
-    registros[fecha] || horarioHabitual(fecha)
-  ));
-}
-
-function estadoDia(fecha) {
-
-  const datos = obtenerDia(fecha);
-
-  if (!datos.abierto) return "cerrado";
-
-  if (!datos.horarios.length) return "cerrado";
-
-  if (datos.horarios.every(h => h.ocupado)) {
-    return "ocupado";
-  }
-
-  return "disponible";
+function nombreFecha(fecha) {
+  return convertirFecha(fecha).toLocaleDateString("es-CL", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
 }
 
 function dibujarCalendario() {
-
   const calendario = $("calendario");
-
   calendario.innerHTML = "";
 
   const y = mesActual.getFullYear();
@@ -104,311 +72,334 @@ function dibujarCalendario() {
       year: "numeric"
     });
 
-  const inicio = (
-    new Date(y, m, 1).getDay() + 6
-  ) % 7;
-
-  const total = new Date(
-    y, m + 1, 0
-  ).getDate();
+  const inicio = (new Date(y, m, 1).getDay() + 6) % 7;
+  const total = new Date(y, m + 1, 0).getDate();
 
   for (let i = 0; i < inicio; i++) {
-
-    calendario.appendChild(
-      document.createElement("div")
-    );
+    calendario.appendChild(document.createElement("div"));
   }
 
   for (let d = 1; d <= total; d++) {
-
-    const fecha = claveFecha(
-      new Date(y, m, d)
-    );
-
+    const fecha = fechaISO(new Date(y, m, d));
+    const datos = disponibilidad(fecha);
     const boton = document.createElement("button");
 
     boton.type = "button";
+    boton.className = "dia";
     boton.textContent = d;
 
-    boton.className =
-      "dia " + estadoDia(fecha);
+    if (fecha < hoy) {
+      boton.classList.add("pasado");
+      boton.disabled = true;
+    } else if (!datos.abierto) {
+      boton.classList.add("cerrado");
+    } else if (!datos.horarios.some(h => !h.ocupado)) {
+      boton.classList.add("ocupado");
+    } else {
+      boton.classList.add("disponible");
+    }
 
     if (fecha === seleccion) {
       boton.classList.add("seleccionado");
     }
 
-    if (fecha < hoy) {
-
-      boton.classList.add("pasado");
-      boton.disabled = true;
-    }
-
-    boton.setAttribute(
-      "aria-label",
-      fechaBonita(fecha) + ": " +
-      estadoDia(fecha)
-    );
-
-    boton.onclick = () => {
-      seleccionarFecha(fecha);
-    };
-
+    boton.onclick = () => seleccionarFecha(fecha);
     calendario.appendChild(boton);
   }
 }
 
-function seleccionarFecha(fecha) {
-
+function seleccionarFecha(fecha, forzar = false) {
   if (!fecha || fecha < hoy) return;
 
+  if (!forzar && cambios &&
+      !confirm("¿Descartar los cambios sin guardar?")) {
+    $("fecha").value = seleccion;
+    return;
+  }
+
   seleccion = fecha;
-
   mesActual = convertirFecha(fecha);
-
-  borrador = obtenerDia(fecha);
+  borrador = disponibilidad(fecha);
+  cambios = false;
 
   $("fecha").value = fecha;
-
-  $("fechaSeleccionada").textContent =
-    fechaBonita(fecha);
-
+  $("fechaSeleccionada").textContent = nombreFecha(fecha);
   $("atender").checked = borrador.abierto;
-
   $("mensaje").textContent = "";
 
   dibujarCalendario();
   dibujarHorarios();
-  dibujarVistaClientas();
+  vistaPublica();
 }
 
 function dibujarHorarios() {
-
-  $("editorHorarios").hidden =
-    !borrador.abierto;
-
   const lista = $("listaHorarios");
-
   lista.innerHTML = "";
 
+  $("editorHorarios").hidden = !borrador.abierto;
+
   borrador.horarios.forEach((horario, i) => {
+    const fila = document.createElement("div");
+    fila.className = "fila-horario";
 
-    const tarjeta = document.createElement("div");
-
-    tarjeta.className = "horario";
-
-    tarjeta.innerHTML = `
-      <div class="fila-horario">
-
-        <input type="time"
-               aria-label="Horario de atención">
-
-        <button type="button"
-                class="eliminar"
-                aria-label="Eliminar horario">
-          ✕
-        </button>
-
-      </div>
-
-      <label>
-        <input type="checkbox">
-        Hora ocupada
-      </label>
-    `;
-
-    const hora = tarjeta.querySelector(
-      'input[type="time"]'
-    );
-
-    const ocupado = tarjeta.querySelector(
-      'input[type="checkbox"]'
-    );
-
+    const hora = document.createElement("input");
+    hora.type = "time";
     hora.value = horario.hora;
-    ocupado.checked = horario.ocupado;
+    hora.disabled = !autorizada;
 
     hora.onchange = () => {
-
-      borrador.horarios[i].hora = hora.value;
-
-      $("mensaje").textContent = "";
-
-      dibujarVistaClientas();
+      horario.hora = hora.value;
+      cambios = true;
     };
+
+    const etiqueta = document.createElement("label");
+    const ocupado = document.createElement("input");
+
+    ocupado.type = "checkbox";
+    ocupado.checked = horario.ocupado;
+    ocupado.disabled = !autorizada;
 
     ocupado.onchange = () => {
-
-      borrador.horarios[i].ocupado =
-        ocupado.checked;
-
-      $("mensaje").textContent = "";
-
-      dibujarVistaClientas();
+      horario.ocupado = ocupado.checked;
+      cambios = true;
     };
 
-    tarjeta.querySelector(".eliminar")
-      .onclick = () => {
+    etiqueta.append(ocupado, " Ocupado");
 
-        borrador.horarios.splice(i, 1);
+    const eliminar = document.createElement("button");
+    eliminar.type = "button";
+    eliminar.className = "eliminar";
+    eliminar.textContent = "Eliminar";
+    eliminar.disabled = !autorizada;
 
-        $("mensaje").textContent = "";
+    eliminar.onclick = () => {
+      borrador.horarios.splice(i, 1);
+      cambios = true;
+      dibujarHorarios();
+    };
 
-        dibujarHorarios();
-        dibujarVistaClientas();
-      };
-
-    lista.appendChild(tarjeta);
+    fila.append(hora, etiqueta, eliminar);
+    lista.appendChild(fila);
   });
 }
 
-function dibujarVistaClientas() {
+function vistaPublica() {
+  const contenedor = $("vistaClientas");
+  contenedor.innerHTML = "";
 
-  $("fechaPublica").textContent =
-    fechaBonita(seleccion);
+  $("fechaPublica").textContent = nombreFecha(seleccion);
 
-  const vista = $("vistaClientas");
-
-  vista.innerHTML = "";
-
-  const disponibles = borrador.horarios
-    .filter(h => !h.ocupado && h.hora)
-    .sort((a, b) =>
-      a.hora.localeCompare(b.hora)
-    );
-
-  if (!borrador.abierto ||
-      !disponibles.length) {
-
-    const aviso = document.createElement("div");
-
-    aviso.className = "sin-atencion";
-
-    aviso.textContent =
-      "🔒 No hay horarios disponibles";
-
-    vista.appendChild(aviso);
-
+  if (!conectado) {
+    contenedor.textContent = "Cargando disponibilidad...";
     return;
   }
 
-  disponibles.forEach(h => {
+  const datos = disponibilidad(seleccion);
 
-    const tarjeta = document.createElement("div");
+  if (!datos.abierto) {
+    contenedor.textContent = "Día sin atención";
+    return;
+  }
 
-    tarjeta.className = "hora-publica";
+  if (!datos.horarios.length) {
+    contenedor.textContent = "Sin horarios disponibles";
+    return;
+  }
 
-    tarjeta.textContent =
-      h.hora + " hrs · Disponible";
+  datos.horarios.forEach(h => {
+    const elemento = document.createElement("div");
+    elemento.className = "hora-publica";
 
-    vista.appendChild(tarjeta);
+    elemento.textContent = h.hora +
+      (h.ocupado ? " — Ocupado" : " — Disponible");
+
+    contenedor.appendChild(elemento);
   });
 }
 
-$("mesAnterior").onclick = () => {
+$("atender").onchange = () => {
+  if (!autorizada) return;
 
+  borrador.abierto = $("atender").checked;
+  cambios = true;
+  dibujarHorarios();
+};
+
+$("agregarHorario").onclick = () => {
+  if (!autorizada) return;
+
+  borrador.horarios.push({
+    hora: "",
+    ocupado: false
+  });
+
+  cambios = true;
+  dibujarHorarios();
+};
+
+$("guardar").onclick = async () => {
+  if (!autorizada || !conectado) return;
+
+  const horas = borrador.horarios.map(h => h.hora);
+
+  if (horas.some(h => !h)) {
+    $("mensaje").textContent = "Completa todos los horarios.";
+    return;
+  }
+
+  if (new Set(horas).size !== horas.length) {
+    $("mensaje").textContent = "Hay horarios repetidos.";
+    return;
+  }
+
+  const fecha = seleccion;
+
+  const datos = {
+    abierto: borrador.abierto,
+    horarios: borrador.horarios
+      .map(h => ({
+        hora: h.hora,
+        ocupado: h.ocupado
+      }))
+      .sort((a, b) => a.hora.localeCompare(b.hora))
+  };
+
+  $("guardar").disabled = true;
+
+  try {
+    await setDoc(doc(db, "agenda", fecha), datos);
+
+    registros[fecha] = datos;
+
+    if (seleccion === fecha) {
+      cambios = false;
+      seleccionarFecha(fecha, true);
+      $("mensaje").textContent = "✓ Agenda guardada correctamente.";
+    }
+
+  } catch (error) {
+    $("mensaje").textContent =
+      "No se pudo guardar: " + error.message;
+  } finally {
+    $("guardar").disabled = !autorizada || !conectado;
+  }
+};
+
+$("mesAnterior").onclick = () => {
   mesActual = new Date(
     mesActual.getFullYear(),
     mesActual.getMonth() - 1,
     1
   );
-
   dibujarCalendario();
 };
 
 $("mesSiguiente").onclick = () => {
-
   mesActual = new Date(
     mesActual.getFullYear(),
     mesActual.getMonth() + 1,
     1
   );
-
   dibujarCalendario();
 };
 
 $("fecha").min = hoy;
 
-$("fecha").onchange = e => {
-
-  seleccionarFecha(e.target.value);
+$("fecha").onchange = () => {
+  seleccionarFecha($("fecha").value);
 };
 
-$("atender").onchange = e => {
-
-  borrador.abierto = e.target.checked;
-
-  $("mensaje").textContent = "";
-
-  dibujarHorarios();
-  dibujarVistaClientas();
-};
-
-$("agregarHorario").onclick = () => {
-
-  borrador.horarios.push({
-    hora: "12:00",
-    ocupado: false
-  });
-
-  $("mensaje").textContent = "";
-
-  dibujarHorarios();
-  dibujarVistaClientas();
-};
-
-$("guardar").onclick = () => {
-
-  if (borrador.abierto) {
-
-    const horas = borrador.horarios
-      .map(h => h.hora);
-
-    if (!horas.length || horas.some(h =>
-      !/^([01]\d|2[0-3]):[0-5]\d$/.test(h)
-    )) {
-
-      $("mensaje").textContent =
-        "⚠ Agrega horarios válidos.";
-
-      return;
-    }
-
-    if (new Set(horas).size !== horas.length) {
-
-      $("mensaje").textContent =
-        "⚠ No puedes repetir horarios.";
-
-      return;
-    }
-  }
-
-  const nuevosRegistros = {
-    ...registros,
-    [seleccion]: JSON.parse(
-      JSON.stringify(borrador)
-    )
-  };
+$("formLogin").onsubmit = async evento => {
+  evento.preventDefault();
 
   try {
-
-    localStorage.setItem(
-      CLAVE,
-      JSON.stringify(nuevosRegistros)
+    await signInWithEmailAndPassword(
+      auth,
+      $("correo").value.trim(),
+      $("contrasena").value
     );
 
-    registros = nuevosRegistros;
-
-    $("mensaje").textContent =
-      "♡ Disponibilidad guardada correctamente";
-
-    dibujarCalendario();
-    dibujarVistaClientas();
+    $("contrasena").value = "";
 
   } catch {
-
-    $("mensaje").textContent =
-      "⚠ No se pudo guardar la disponibilidad.";
+    $("mensajeLogin").textContent =
+      "No se pudo ingresar. Revisa tus datos.";
   }
 };
 
-seleccionarFecha(hoy);
+$("cerrarSesion").onclick = async () => {
+  if (cambios &&
+      !confirm("¿Salir sin guardar los cambios?")) return;
+
+  await signOut(auth);
+};
+
+$("recuperarClave").onclick = async () => {
+  const correo = $("correo").value.trim();
+
+  if (!correo) {
+    $("mensajeLogin").textContent =
+      "Escribe primero tu correo.";
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, correo);
+
+    $("mensajeLogin").textContent =
+      "Si la cuenta existe, revisa tu correo.";
+
+  } catch {
+    $("mensajeLogin").textContent =
+      "No se pudo enviar la solicitud.";
+  }
+};
+
+onAuthStateChanged(auth, usuario => {
+  autorizada = usuario?.uid === UID_NACHITA;
+
+  $("panelAdmin").hidden = !autorizada;
+  $("panelLogin").hidden = autorizada;
+  $("guardar").disabled = !autorizada || !conectado;
+
+  if (usuario && !autorizada) {
+    $("mensajeLogin").textContent =
+      "Esta cuenta no tiene permisos de edición.";
+    signOut(auth).catch(console.error);
+  }
+
+  if (autorizada) {
+    $("mensajeLogin").textContent = "";
+  }
+
+  seleccionarFecha(seleccion, true);
+});
+
+onSnapshot(collection(db, "agenda"), snapshot => {
+  registros = {};
+
+  snapshot.forEach(documento => {
+    registros[documento.id] = documento.data();
+  });
+
+  conectado = true;
+  $("guardar").disabled = !autorizada;
+
+  if (!cambios) {
+    borrador = disponibilidad(seleccion);
+    $("atender").checked = borrador.abierto;
+    dibujarHorarios();
+  }
+
+  dibujarCalendario();
+  vistaPublica();
+
+}, error => {
+  conectado = false;
+  $("guardar").disabled = true;
+  $("vistaClientas").textContent =
+    "No se pudo consultar la disponibilidad.";
+  console.error(error);
+});
+
+seleccionarFecha(hoy, true);
